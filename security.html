@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Security and Compliance | Converter Lab</title>
+<meta name="description" content="How Converter Lab keeps files local, what is loaded from CDNs, how to verify it yourself in DevTools, and how to report a vulnerability.">
+<link rel="canonical" href="https://saksham07-y.github.io/security.html">
+
+<meta property="og:type" content="website"><meta property="og:site_name" content="Converter Lab"><meta property="og:title" content="Security and Compliance | Converter Lab"><meta property="og:description" content="How Converter Lab keeps files local, what is loaded from CDNs, how to verify it yourself in DevTools, and how to report a vulnerability."><meta property="og:url" content="https://saksham07-y.github.io/security.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/pdf.css">
+<link rel="stylesheet" href="css/imgtools.css">
+<link rel="stylesheet" href="css/site.css">
+<script>try{var t=localStorage.getItem('oc-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://saksham07-y.github.io/index.html"},{"@type":"ListItem","position":2,"name":"Security and Compliance"}]}</script>
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a><header class="top" id="top"><div class="bar"><a class="logo" href="index.html"><img class="logo-mark" src="images/logo.svg" alt="" width="26" height="26"><span><b>Converter</b> Lab</span></a><button class="icon-btn navtoggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="cats navwrap" aria-label="Main"><button class="nav-btn" type="button" data-menu="convert" aria-expanded="false" aria-controls="mega-convert">Convert <span aria-hidden="true">&#9662;</span></button><button class="nav-btn" type="button" data-menu="compress" aria-expanded="false" aria-controls="mega-compress">Compress <span aria-hidden="true">&#9662;</span></button><button class="nav-btn" type="button" data-menu="tools" aria-expanded="false" aria-controls="mega-tools">Tools <span aria-hidden="true">&#9662;</span></button><a class="nav-link" href="blog/index.html">Blog</a></nav><div class="grow"></div><div class="search"><svg class="s-ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search tools" autocomplete="off" aria-label="Search tools"><kbd class="s-key" aria-hidden="true">/</kbd><div id="sug" class="sug" hidden></div></div><button class="icon-btn theme-btn" id="theme" type="button" aria-label="Toggle light or dark theme" title="Light / dark"><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div><div class="mega" id="mega-convert" hidden><div class="mega-in"><div class="mgrid"><div class="mcol"><a class="mhead" href="tools/video-converter.html">Video Converter</a><a class="tl" href="tools/mp4-converter.html">MP4 Converter</a><a class="tl" href="tools/video-to-gif.html">Video to GIF</a><a class="tl" href="tools/mov-to-mp4.html">MOV to MP4</a><a class="tl" href="tools/mp4-to-gif.html">MP4 to GIF</a><a class="tl" href="tools/webm-to-gif.html">WEBM to GIF</a><a class="tl" href="tools/avi-to-gif.html">AVI to GIF</a><a class="tl" href="tools/mov-to-gif.html">MOV to GIF</a></div><div class="mcol"><a class="mhead" href="tools/audio-converter.html">Audio Converter</a><a class="tl" href="tools/mp3-converter.html">MP3 Converter</a><a class="tl" href="tools/mp4-to-mp3.html">MP4 to MP3</a><a class="tl" href="tools/video-to-mp3.html">Video to MP3</a><a class="tl" href="tools/mp3-to-ogg.html">MP3 to OGG</a></div><div class="mcol"><a class="mhead" href="tools/image-converter.html">Image Converter</a><a class="tl" href="tools/jpg-to-pdf.html">JPG to PDF</a><a class="tl" href="tools/image-to-pdf.html">Image to PDF</a><a class="tl" href="tools/webp-to-png.html">WEBP to PNG</a><a class="tl" href="tools/webp-to-jpg.html">WEBP to JPG</a><a class="tl" href="tools/heic-to-jpg.html">HEIC to JPG</a><a class="tl" href="tools/heic-to-png.html">HEIC to PNG</a><a class="tl" href="tools/jfif-to-png.html">JFIF to PNG</a><a class="tl" href="tools/png-to-svg.html">PNG to SVG</a><a class="tl" href="tools/svg-converter.html">SVG Converter</a><a class="tl" href="tools/ico-converter.html">ICO Converter</a><a class="tl" href="tools/png-to-ico.html">PNG to ICO</a><a class="tl" href="tools/ico-to-png.html">ICO to PNG</a></div><div class="mcol"><a class="mhead" href="tools/gif-maker.html">GIF</a><a class="tl" href="tools/image-to-gif.html">Image to GIF</a><a class="tl" href="tools/apng-to-gif.html">APNG to GIF</a><a class="tl" href="tools/gif-to-mp4.html">GIF to MP4</a><a class="tl" href="tools/gif-to-apng.html">GIF to APNG</a></div><div class="mcol"><a class="mhead" href="tools/document-converter.html">Document &amp; Ebook</a><a class="tl" href="tools/pdf-to-word.html">PDF to Word</a><a class="tl" href="tools/pdf-to-jpg.html">PDF to JPG</a><a class="tl" href="tools/pdf-to-epub.html">PDF to EPUB</a><a class="tl" href="tools/epub-to-pdf.html">EPUB to PDF</a><a class="tl" href="tools/docx-to-pdf.html">DOCX to PDF</a><a class="tl" href="tools/heic-to-pdf.html">HEIC to PDF</a><a class="tl" href="tools/pdf-converter.html">PDF Converter</a><a class="tl" href="tools/ebook-converter.html">Ebook Converter</a></div><div class="mcol"><a class="mhead" href="tools/archive-converter.html">Archive &amp; Time</a><a class="tl" href="tools/zip-converter.html">ZIP Converter</a><a class="tl" href="tools/time-converter.html">Time Converter</a><a class="tl" href="tools/pst-to-est.html">PST to EST</a><a class="tl" href="tools/cst-to-est.html">CST to EST</a></div><div class="mcol"><a class="mhead" href="tools/unit-converter.html">Unit Converter</a><a class="tl" href="tools/lbs-to-kg.html">Lbs to Kg</a><a class="tl" href="tools/kg-to-lbs.html">Kg to Lbs</a><a class="tl" href="tools/feet-to-meters.html">Feet to Meters</a></div></div><p class="mega-foot"><a href="convert.html">All convert tools &rarr;</a></p></div></div><div class="mega" id="mega-compress" hidden><div class="mega-in"><div class="mgrid"><div class="mcol"><span class="mhead">Video &amp; Audio</span><a class="tl" href="tools/video-compressor.html">Video Compressor</a><a class="tl" href="tools/mp3-compressor.html">MP3 Compressor</a><a class="tl" href="tools/wav-compressor.html">WAV Compressor</a></div><div class="mcol"><span class="mhead">Image</span><a class="tl" href="tools/image-compressor.html">Image Compressor</a><a class="tl" href="tools/jpeg-compressor.html">JPEG Compressor</a><a class="tl" href="tools/png-compressor.html">PNG Compressor</a></div><div class="mcol"><span class="mhead">PDF &amp; Documents</span><a class="tl" href="tools/pdf-compressor.html">PDF Compressor</a></div></div><p class="mega-foot"><a href="compress.html">All compress tools &rarr;</a></p></div></div><div class="mega" id="mega-tools" hidden><div class="mega-in"><div class="mgrid"><div class="mcol"><span class="mhead">Video Tools</span><a class="tl" href="tools/crop-video.html">Crop Video</a><a class="tl" href="tools/trim-video.html">Trim Video</a></div><div class="mcol"><span class="mhead">Image Tools</span><a class="tl" href="tools/gif-maker.html">GIF Maker</a><a class="tl" href="tools/image-resizer.html">Resize Image</a><a class="tl" href="tools/image-cropper.html">Crop Image</a><a class="tl" href="tools/color-picker.html">Color Picker</a><a class="tl" href="tools/rotate-image.html">Rotate Image</a><a class="tl" href="tools/flip-image.html">Flip Image</a><a class="tl" href="tools/image-enlarger.html">Image Enlarger</a><a class="tl" href="tools/collage-maker.html">Collage Maker</a></div><div class="mcol"><span class="mhead">Utility</span><a class="tl" href="tools/color-flipper.html">Color Flipper</a><a class="tl" href="tools/round-corners.html">Round Corners</a><a class="tl" href="tools/bg-remover.html">Transparent Background</a><a class="tl" href="tools/paint-studio.html">Paint Studio</a></div><div class="mcol"><span class="mhead">PDF Tools</span><a class="tl" href="tools/pdf-edit.html">Edit PDF</a><a class="tl" href="tools/pdf-annotate.html">Annotate PDF</a><a class="tl" href="tools/pdf-sign.html">E-sign PDF</a><a class="tl" href="tools/pdf-fillable.html">Create Fillable PDF</a><a class="tl" href="tools/pdf-reader.html">PDF Reader</a><a class="tl" href="tools/pdf-merge.html">PDF Merge</a><a class="tl" href="tools/pdf-split.html">PDF Split</a><a class="tl" href="tools/pdf-organize.html">Organize PDF</a><a class="tl" href="tools/pdf-page-remover.html">PDF Page Remover</a><a class="tl" href="tools/pdf-extract-pages.html">Extract Pages from PDF</a><a class="tl" href="tools/pdf-rotate.html">Rotate PDF</a><a class="tl" href="tools/pdf-crop.html">Crop PDF</a><a class="tl" href="tools/pdf-resize.html">Resize PDF</a><a class="tl" href="tools/pdf-flatten.html">Flatten PDF</a><a class="tl" href="tools/pdf-protect.html">Protect PDF</a><a class="tl" href="tools/pdf-unlock.html">Unlock PDF</a><a class="tl" href="tools/pdf-extract-images.html">Extract Images from PDF</a></div></div><p class="mega-foot"><a href="tools.html">All tools tools &rarr;</a></p></div></div></header>
+<main class="page" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Security and Compliance</span></li></ol></nav><article class="prose doc"><h1 class="tt">Security and Compliance</h1>
+<p><em>Last updated: 1 December 2026</em></p>
+<p>This page describes how Converter Lab is designed from a security and privacy point of view, what that design does and does not protect against, and how you can check our claims yourself. It is a description of the site's behaviour, not a certification.</p>
+
+<h2>The local processing model</h2>
+<p>Converter Lab is a static web app. It consists of HTML, CSS and JavaScript delivered to your browser. When you choose a file, your browser reads it into memory, code in the page converts it, and the result is handed back to you as a download. The app does not upload your files to a server, and there is no backend that accepts them.</p>
+<p>Because the files stay in the browser, a conversion is limited by the memory and processing power of your own device, and is exposed to the security model of your own browser rather than to a remote file server.</p>
+
+<h2>What does load from the network</h2>
+<p>We do not claim that nothing ever goes over the network. These requests exist:</p>
+<ul>
+<li><strong>The page's own assets</strong>: HTML, CSS, scripts and images from our hosting provider.</li>
+<li><strong>Code libraries from public CDNs</strong>, fetched on first use of a tool that needs one, from cdnjs.cloudflare.com, cdn.jsdelivr.net or unpkg.com. Each library has a backup mirror that is tried if the first source fails. The ffmpeg.wasm core for video and audio is roughly 30 MB and is cached by your browser after the first download.</li>
+</ul>
+<p>What this implies: the CDN can see your IP address and the URL of the library you requested, which reveals that you used a particular tool, but it never receives your file. It also means you place some trust in those CDNs to serve unmodified library files. Libraries are pinned to exact version numbers in the URL, which prevents silent version changes, though the app does not currently verify file hashes. Users who need a stricter setup can self-host the libraries and point the loader at their own copies.</p>
+
+<h2>Verify it yourself</h2>
+<p>You do not have to take our word for any of this. To watch what the page does:</p>
+<ol>
+<li>Open Converter Lab in a desktop browser and press F12 (or use the menu: More tools, Developer tools).</li>
+<li>Open the <strong>Network</strong> tab and tick "Preserve log".</li>
+<li>Choose a file and run a conversion with a tool such as the <a href="tools/image-converter.html">Image Converter</a>.</li>
+<li>Look at the list of requests. You should see the page's own files and, the first time you use a tool that needs one, a library from one of the CDNs named above. You should not see any request that carries your file, such as a large POST or PUT upload.</li>
+<li>For a stronger test, load the tool page, switch on offline mode in DevTools (or disconnect from the internet) and convert a PNG to JPG. Image conversion between common formats works offline once the page has loaded.</li>
+</ol>
+
+<h2>HTTPS</h2>
+<p>The site should be loaded over HTTPS, which encrypts traffic between your browser and the server and helps prevent tampering in transit. Libraries are also requested over HTTPS. If your browser warns about an insecure connection, do not proceed.</p>
+
+<h2>Malformed and unexpected files</h2>
+<p>Files you open are parsed inside your browser, by the browser's own decoders and by the libraries listed below, all of which run within the browser's sandbox. A broken or malicious file is therefore handled with the same isolation as any other web content, and a failure usually shows up as an error message on the page rather than as an effect on your system. This is not a guarantee: browsers and libraries do have vulnerabilities from time to time. The best protection is to keep your browser and operating system up to date, and to be careful with files from sources you do not trust, just as you would with any file you open on your computer.</p>
+
+<h2>Keep your browser updated</h2>
+<p>Local processing makes your browser the security boundary. Updates to Chrome, Edge, Firefox and Safari include fixes for image, video, font and PDF handling. Install them promptly.</p>
+
+<h2>Browser storage and cookies</h2>
+<p>The app stores your light or dark theme preference in <code>localStorage</code> and nothing else. It sets no cookies and has no analytics. If advertising is shown on the site, it is delivered by third parties who may use their own cookies; see the Advertising section of the <a href="privacy.html">Privacy Policy</a> policy.</p>
+
+<h2>Third-party dependencies</h2>
+<p>The site relies on these open-source libraries, loaded on demand. Their licences are on the <a href="licenses.html">Open Source Licences</a> page.</p>
+<ul>
+<li>JSZip, for reading and writing ZIP files</li>
+<li>jsPDF, for creating PDF files</li>
+<li>pdf.js, for reading and rendering PDFs</li>
+<li>pdf-lib, for editing PDFs</li>
+<li>mammoth, for reading DOCX files</li>
+<li>docx, for writing DOCX files</li>
+<li>lamejs, for MP3 encoding</li>
+<li>heic2any, for decoding HEIC photos</li>
+<li>@ffmpeg/ffmpeg and the ffmpeg.wasm core, for video and audio conversion</li>
+</ul>
+
+<h2>Responsible vulnerability reporting</h2>
+<p>If you find a security problem in Converter Lab, please email <a href="mailto:sakshamy744@gmail.com">sakshamy744@gmail.com</a> with "security" in the subject. Include what you found, the steps to reproduce it, the browser and operating system you used, and the potential impact. Please give us a reasonable chance to look into it before you share details publicly, avoid accessing data that is not yours, and do not disrupt the service. We cannot promise a particular response time or offer a bounty, but we take reports seriously and will credit you if you wish.</p>
+
+<h2>Compliance: an honest note</h2>
+<p>Converter Lab holds no formal security certifications or audit reports. We do not claim compliance with any specific standard or framework. What we offer is a simple design with a small attack surface, no file storage, no accounts and a description of its behaviour that you can verify with your own tools. If your organisation has requirements about where files may be processed or what third-party code may run, review this page and the <a href="privacy.html">Privacy Policy</a> policy against those requirements before use.</p>
+<p class="updated">Last updated 1 December 2026.</p></article>
+</main>
+<footer class="foot"><div class="foot-in"><div class="fgrid"><div><h2 class="fh">Convert</h2><ul><li><a href="tools/video-converter.html">Video Converter</a></li><li><a href="tools/audio-converter.html">Audio Converter</a></li><li><a href="tools/image-converter.html">Image Converter</a></li><li><a href="tools/gif-maker.html">GIF Maker</a></li><li><a href="tools/document-converter.html">Document Converter</a></li><li><a href="tools/archive-converter.html">Archive Converter</a></li><li><a href="tools/unit-converter.html">Unit Converter</a></li><li><a href="convert.html"><strong>All convert tools</strong></a></li></ul></div><div><h2 class="fh">Compress</h2><ul><li><a href="tools/video-compressor.html">Video Compressor</a></li><li><a href="tools/image-compressor.html">Image Compressor</a></li><li><a href="tools/pdf-compressor.html">PDF Compressor</a></li><li><a href="compress.html"><strong>All compress tools</strong></a></li></ul></div><div><h2 class="fh">Tools</h2><ul><li><a href="tools/crop-video.html">Crop Video</a></li><li><a href="tools/gif-maker.html">GIF Maker</a></li><li><a href="tools/color-flipper.html">Color Flipper</a></li><li><a href="tools/pdf-edit.html">Edit PDF</a></li><li><a href="tools.html"><strong>All tools tools</strong></a></li></ul></div><div><h2 class="fh">Company</h2><ul><li><a href="about.html">About Us</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="security.html">Security and Compliance</a></li><li><a href="contact.html">Contact</a></li><li><a href="how-we-test.html">How we test</a></li><li><a href="licenses.html">Open source licences</a></li><li><a href="sitemap.html">Site map</a></li></ul></div></div><p class="foot-note"><strong>Converter Lab</strong> converts files inside your browser. Files are not uploaded by the app; some tools download a code library from a public CDN the first time you use them. <a href="privacy.html">Read how this works</a>. &copy; 2026 Converter Lab.</p></div></footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<script src="js/utils.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/data.js"></script>
+<script src="js/libs.js"></script>
+<script src="js/image-engine.js"></script>
+<script src="js/media-engine.js"></script>
+<script src="js/document-engine.js"></script>
+<script src="js/zip-tool.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/unit-time.js"></script>
+<script src="js/editors.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/pdf-tools.js"></script>
+<script src="js/pdf-editor.js"></script>
+<script src="js/image-tools.js"></script>
+<script src="js/av-tools.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
